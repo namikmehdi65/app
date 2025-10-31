@@ -64,16 +64,18 @@ const Home = () => {
     <div className="min-h-screen bg-white">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
-        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center space-x-3">
-            <Sparkles className="w-6 h-6 text-[#B38E55]" />
-            <span className="text-black font-serif text-lg tracking-wider">MEHDI' DELUXE</span>
+        <div className="container mx-auto px-6 py-4">
+          {/* Logo - mittig */}
+          <div className="flex justify-center mb-3">
+            <span className="text-black font-serif text-2xl tracking-wider">MEHDI' DELUXE</span>
           </div>
-          <nav className="hidden md:flex space-x-8">
+          {/* Navigation - unter dem Logo */}
+          <nav className="flex justify-center space-x-8" style={{ fontFamily: 'Franklin Gothic, Arial, sans-serif' }}>
             <a href="#home" className="text-gray-700 hover:text-[#B38E55] transition-colors duration-300">Startseite</a>
-            <a href="#about" className="text-gray-700 hover:text-[#B38E55] transition-colors duration-300">Über uns</a>
+            <a href="#about" className="text-gray-700 hover:text-[#B38E55] transition-colors duration-300">Über Mehdi' Deluxe</a>
             <a href="#collection" className="text-gray-700 hover:text-[#B38E55] transition-colors duration-300">Kollektion</a>
             <a href="#contact" className="text-gray-700 hover:text-[#B38E55] transition-colors duration-300">Kontakt</a>
+            <a href="#service" className="text-gray-700 hover:text-[#B38E55] transition-colors duration-300">Kundenservice</a>
           </nav>
         </div>
       </header>
