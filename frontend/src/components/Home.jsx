@@ -337,6 +337,74 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Kundenservice Sektion */}
+      <section id="service" className="py-24 px-6 bg-gray-50">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-serif text-black mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+              Kundenservice
+            </h2>
+            <p className="text-gray-600 text-lg">Wir sind für Sie da</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-white border border-gray-200 p-8 text-center">
+              <div className="w-16 h-16 bg-[#B38E55]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Award className="w-8 h-8 text-[#B38E55]" />
+              </div>
+              <h3 className="text-xl font-semibold text-black mb-3">2 Jahre Garantie</h3>
+              <p className="text-gray-600">
+                Auf alle Schmuckstücke gewähren wir eine umfassende 2-Jahres-Garantie für Ihre Sicherheit.
+              </p>
+            </div>
+
+            <div className="bg-white border border-gray-200 p-8 text-center">
+              <div className="w-16 h-16 bg-[#B38E55]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Sparkles className="w-8 h-8 text-[#B38E55]" />
+              </div>
+              <h3 className="text-xl font-semibold text-black mb-3">Kostenlose Reinigung</h3>
+              <p className="text-gray-600">
+                Bringen Sie Ihre Schmuckstücke jederzeit zu uns für eine professionelle Reinigung.
+              </p>
+            </div>
+
+            <div className="bg-white border border-gray-200 p-8 text-center">
+              <div className="w-16 h-16 bg-[#B38E55]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Star className="w-8 h-8 text-[#B38E55]" />
+              </div>
+              <h3 className="text-xl font-semibold text-black mb-3">Maßanfertigung</h3>
+              <p className="text-gray-600">
+                Lassen Sie Ihr Traumstück nach Ihren persönlichen Wünschen anfertigen.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-12 bg-white border border-gray-200 p-8">
+            <h3 className="text-2xl font-semibold text-black mb-6">Häufig gestellte Fragen</h3>
+            <div className="space-y-6">
+              <div>
+                <h4 className="text-lg font-semibold text-black mb-2">Wie kann ich einen Termin vereinbaren?</h4>
+                <p className="text-gray-600">
+                  Sie können uns telefonisch unter +49 (0) 123 456-7890 erreichen oder eine E-Mail an kontakt@mehdideluxe.de senden.
+                </p>
+              </div>
+              <div>
+                <h4 className="text-lg font-semibold text-black mb-2">Bieten Sie Reparaturservices an?</h4>
+                <p className="text-gray-600">
+                  Ja, wir bieten umfassende Reparatur- und Restaurierungsservices für alle Arten von Schmuck an.
+                </p>
+              </div>
+              <div>
+                <h4 className="text-lg font-semibold text-black mb-2">Kann ich meinen Schmuck umtauschen?</h4>
+                <p className="text-gray-600">
+                  Innerhalb von 30 Tagen nach Kauf können Sie Ihren Schmuck gegen einen anderen umtauschen.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-gray-50 border-t border-gray-200 py-12 px-6">
         <div className="container mx-auto max-w-7xl">
