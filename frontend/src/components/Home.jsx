@@ -147,7 +147,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Kollektion mit Carousel - APM Monaco Style */}
+      {/* Kollektion - Große Bilder 16:9 Format */}
       <section id="collection" className="py-24 px-6 bg-white">
         <div className="container mx-auto max-w-7xl">
           <div className="text-center mb-16">
@@ -158,7 +158,7 @@ const Home = () => {
           </div>
 
           {/* Kategorie Filter */}
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
+          <div className="flex flex-wrap justify-center gap-4 mb-16">
             {categories.map(category => (
               <button
                 key={category}
@@ -174,67 +174,45 @@ const Home = () => {
             ))}
           </div>
 
-          {/* Carousel Container */}
-          <div className="relative">
-            {/* Navigation Buttons */}
-            <button 
-              onClick={prevSlide}
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white p-3 shadow-lg transition-all duration-300"
-            >
-              <ChevronLeft className="w-6 h-6 text-black" />
-            </button>
-            <button 
-              onClick={nextSlide}
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white/90 hover:bg-white p-3 shadow-lg transition-all duration-300"
-            >
-              <ChevronRight className="w-6 h-6 text-black" />
-            </button>
-
-            {/* Sliding Products */}
-            <div className="overflow-hidden">
+          {/* Große Produkt-Bilder Grid */}
+          <div className="space-y-12">
+            {filteredCollection.map((item, index) => (
               <div 
-                className="flex transition-transform duration-700 ease-in-out"
-                style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+                key={item.id} 
+                className="group relative overflow-hidden bg-gray-50 border border-gray-200 hover:shadow-2xl transition-all duration-500"
               >
-                {filteredCollection.map((item, index) => (
-                  <div key={item.id} className="min-w-[25%] px-3">
-                    <Card className="bg-white border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-500 group">
-                      <div className="aspect-square overflow-hidden bg-gray-50 relative">
-                        {item.image === 'placeholder' ? (
-                          <div className="w-full h-full flex items-center justify-center">
-                            <Sparkles className="w-16 h-16 text-[#B38E55]/50" />
-                          </div>
-                        ) : (
-                          <img 
-                            src={item.image} 
-                            alt={item.name} 
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                          />
-                        )}
+                {/* 16:9 Landscape Image Container */}
+                <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
+                  {item.image === 'placeholder' ? (
+                    <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+                      <Sparkles className="w-24 h-24 text-[#B38E55]/50" />
+                    </div>
+                  ) : (
+                    <img 
+                      src={item.image} 
+                      alt={item.name} 
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  )}
+                  
+                  {/* Overlay mit Produktinfo */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
+                      <p className="text-[#B38E55] text-sm uppercase tracking-wider mb-2">{item.category}</p>
+                      <h3 className="text-3xl font-serif mb-3">{item.name}</h3>
+                      <p className="text-white/90 text-lg mb-4">{item.description}</p>
+                      <div className="flex items-center justify-between">
+                        <p className="text-2xl font-bold">{item.price}</p>
+                        <Button 
+                          className="bg-[#B38E55] hover:bg-[#9a7647] text-white px-8 py-6 transition-all duration-300"
+                        >
+                          Mehr entdecken
+                        </Button>
                       </div>
-                      <div className="p-6">
-                        <p className="text-[#B38E55] text-xs uppercase tracking-wider mb-2">{item.category}</p>
-                        <h3 className="text-black text-lg font-serif mb-2">{item.name}</h3>
-                        <p className="text-gray-600 text-sm mb-4">{item.description}</p>
-                        <p className="text-black text-lg font-bold">{item.price}</p>
-                      </div>
-                    </Card>
+                    </div>
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
-          </div>
-
-          {/* Slide Indicators */}
-          <div className="flex justify-center mt-8 space-x-2">
-            {Array.from({ length: Math.ceil(filteredCollection.length / 4) }).map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentSlide(index)}
-                className={`h-2 transition-all duration-300 ${
-                  currentSlide === index ? 'w-8 bg-black' : 'w-2 bg-gray-300'
-                }`}
-              />
             ))}
           </div>
         </div>
